@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Генератор случайных чисел</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            text-align: center;
+            transition: background-color 0.5s; /* плавное изменение фона */
+        }
+        #result {
+            font-size: 2em;
+            margin-top: 20px;
+            color: #333;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 1em;
+            color: #007BFF;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Генератор случайных чисел</h1>
+    <!-- Ссылка на сайт -->
+    <a href="https://trychatgpt.ru" target="_blank">Посетите сайт trychatgpt.ru</a>
+    <br />
+    <button onclick="generateNumber()">Нажми меня!</button>
+    <div id="result"></div>
+
+    <script>
+        function generateNumber() {
+            // Диапазон: 1-10 000
+            const min = 1;
+            const max = 10000;
+            const randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+            document.getElementById('result').textContent = randomNumber;
+            
+            // Генерируем случайный цвет
+            const randomColor = '#' + Math.floor(Math.random() * 0xFFFFFF).toString(16).padStart(6, '0');
+            document.body.style.backgroundColor = randomColor;
+        }
+    </script>
+</body>
+</html>
